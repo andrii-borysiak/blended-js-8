@@ -83,3 +83,22 @@ function renderProducts(array) {
       .join('');
   }
 }
+
+// Реалізація пошуку по ключовому слову
+refs.form.addEventListener('submit', e => {
+  e.preventDefault();
+  const inputValueNormalized = e.currentTarget.elements.query.value
+    .trim()
+    .toLowerCase();
+  if (inputValueNormalized.length === 0) {
+    return;
+  }
+  const filteredProducts = products.filter(({ name }) =>
+    name.toLowerCase().includes(inputValueNormalized)
+  );
+  if (filteredProducts.length > 0) {
+    refs.notFound.classList.remove('show');
+  }
+  renderProducts(filteredProducts);
+  e.currentTarget.reset();
+});
