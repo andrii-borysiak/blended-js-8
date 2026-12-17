@@ -102,3 +102,29 @@ refs.form.addEventListener('submit', e => {
   renderProducts(filteredProducts);
   e.currentTarget.reset();
 });
+
+// Відкриття модального вікна по кліку на кнопку картки продукта
+refs.list.addEventListener('click', e => {
+  if (e.target.nodeName !== 'BUTTON') {
+    return;
+  }
+  const product = products.find(({ id }) => id === Number(e.target.dataset.id));
+  if (product !== null) {
+    openModal(product);
+  } else {
+    alert('Oops... Щось пішло не так. Спробуйте ще раз');
+  }
+});
+
+function openModal({ image, name, price, sales: { week } }) {
+  refs.modal.classList.add('is-open');
+  modalClose.addEventListener('click', closeModal);
+  refs.modal.addEventListener('click', backdropClickFunction);
+  document.addEventListener('keydown', escapePressFunction);
+  document.body.style.overflow = 'hidden';
+  modalImage.src = image;
+  modalImage.alt = name;
+  modalTitle.textContent = name;
+  modalPrice.textContent = price;
+  modalSales.textContent = week;
+}
