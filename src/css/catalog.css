@@ -44,3 +44,11 @@ h1 {
 .product p {
   margin-bottom: 8px;
 }
+
+.not-found {
+  display: none;
+}
+
+.not-found.show {
+  display: block;
+}

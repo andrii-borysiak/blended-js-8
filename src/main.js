@@ -48,3 +48,38 @@ const sales = {
     { label: '4 тиждень', value: 108 },
   ],
 };
+
+const modalTitle = document.querySelector('.js-modal-title');
+const modalPrice = document.querySelector('.js-modal-price');
+const modalImage = document.querySelector('.js-modal-image');
+const modalSales = document.querySelector('.js-modal-sales');
+const modalClose = document.querySelector('.js-modal-close');
+
+const refs = {
+  list: document.querySelector('.js-products'),
+  form: document.querySelector('.js-search-form'),
+  notFound: document.querySelector('.not-found'),
+  modal: document.querySelector('.js-modal'),
+};
+
+// Створення списку продуктів
+function renderProducts(array) {
+  if (array.length === 0) {
+    refs.notFound.classList.add('show');
+    refs.list.innerHTML = '';
+  } else {
+    refs.list.innerHTML = array
+      .map(
+        ({ image, name, category, price, id }) => `<li class="product">
+        <img src="${image}" alt="${name}" />
+        <h2>${name}</h2>
+        <p>${category}</p>
+        <p>${price} грн</p>
+        <button class="js-details" type="button" data-id="${id}">
+          Детальніше
+        </button>
+      </li>`
+      )
+      .join('');
+  }
+}
