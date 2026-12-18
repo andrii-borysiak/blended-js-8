@@ -149,3 +149,62 @@ function escapePressFunction(e) {
     closeModal();
   }
 }
+
+// Відмалювати графік продажів
+const chartCanvas = document.querySelector('#sales-chart');
+const periods = document.querySelector('.js-periods');
+const chartSummary = document.querySelector('.js-chart-summary');
+
+function getChartData(period) {
+  const periodSales = sales[period];
+  const labels = periodSales.map(({ label }) => label);
+  const values = periodSales.map(({ value }) => value);
+  return { labels, values };
+}
+
+const initialChartData = getChartData('week');
+
+const salesChart = new Chart(chartCanvas, {
+  type: 'bar',
+  data: {
+    labels: initialChartData.labels,
+    datasets: [
+      {
+        label: 'Кількість продажів',
+        data: initialChartData.values,
+        backgroundColor: '#4f46e5',
+      },
+    ],
+  },
+  options: {
+    scales: {
+      y: {
+        beginAtZero: true,
+      },
+    },
+  },
+});
+
+function updateChartSummary(period) {
+  const periodSales = sales[period];
+  const totalSales = periodSales.reduce((acc, { value }) => acc + value, 0);
+  return `Продажів за період: ${totalSales}`;
+}
+
+chartSummary.textContent = updateChartSummary('week');
+
+periods.addEventListener('click', e => {
+  const button = e.target.closest('button[data-period]');
+  if (!button) {
+    return;
+  }
+  const period = button.dataset.period;
+  chartSummary.textContent = updateChartSummary(period);
+  const chartData = getChartData(period);
+  salesChart.data.labels = chartData.labels;
+  salesChart.data.datasets[0].data = chartData.values;
+  salesChart.update();
+  const activeButton = periods.querySelector('.is-active');
+  activeButton.classList.remove('is-active');
+  button.classList.add('is-active');
+});
