@@ -128,3 +128,24 @@ function openModal({ image, name, price, sales: { week } }) {
   modalPrice.textContent = price;
   modalSales.textContent = week;
 }
+
+// Закриття модального вікна
+function closeModal() {
+  refs.modal.classList.remove('is-open');
+  modalClose.removeEventListener('click', closeModal);
+  refs.modal.removeEventListener('click', backdropClickFunction);
+  document.removeEventListener('keydown', escapePressFunction);
+  document.body.style.overflow = '';
+}
+
+function backdropClickFunction(e) {
+  if (e.target === e.currentTarget) {
+    closeModal();
+  }
+}
+
+function escapePressFunction(e) {
+  if (e.key === 'Escape') {
+    closeModal();
+  }
+}
